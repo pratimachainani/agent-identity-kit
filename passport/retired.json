@@ -1,0 +1,9 @@
+{
+ "url": "http://localhost:8502",
+ "headers": {
+  "User-Agent": "my-research-agent/0.1",
+  "Signature-Agent": "sig1=\"http://127.0.0.1:8501\"",
+  "Signature-Input": "sig1=(\"@authority\" \"signature-agent\";key=\"sig1\");created=1796993500;expires=1796994100;keyid=\"EE8qom0tCxbZMRZSC7DC5pUYhOcsuVj-IG0kiNMVoYk\";alg=\"ed25519\";nonce=\"yYMLHqzIBRonX5Vfi2UmLQ56XHIgFAI3pdV0P30ILpA\";tag=\"web-bot-auth\"",
+  "Signature": "sig1=:c/sPQmcyoGsrEX9556o+AQGNRZumtyHxNnPGMX7qhCtdshXoEcLBFXMyg/kBP0pTOnkrVfawqpeLXdDJzpLRCg==:"
+ }
+}
