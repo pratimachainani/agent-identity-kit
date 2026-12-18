@@ -9,6 +9,7 @@ Who is your agent, and what is it allowed to touch? This kit goes with the Agent
 | 3. Put up a fence | What can it physically reach? | [`sandbox/`](sandbox/) · [nono](https://github.com/nolabs-ai/nono) policy |
 | 4. Know who it works for | When many people use one agent: whose permissions does it use? | [`on-behalf-of/`](on-behalf-of/) · token exchange lab, team-bot MCP server, `whose_token.py` checker |
 | 5. Show a passport on the web | How does a website know a request really comes from your agent? | [`passport/`](passport/) · Web Bot Auth: signing key, key directory, signed requests, a verifying site |
+| 6. Clean the trail | Where else did the key end up: transcripts, allow rules, LLM traces? | [`agent-trail/`](agent-trail/) · copy counter, Claude Code hook, trace redactor, clean-up |
 
 Is the goldfish really a goldfish? [`goldfish-test/`](goldfish-test/) checks what a "fresh" reviewer can see in your own setup, grades its findings as real or noise, and prices a review from your local logs. It goes with the Agentic Ajrak video [**"Elephant-Goldfish found a gap in my own setup"**](https://youtu.be/cwH1esFUVCQ).
 

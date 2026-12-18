@@ -1,4 +1,4 @@
-"""The team bot's three ways of calling the tickets API. Used by team_bot_mcp.py and bot_cli.py.
+"""The finance bot's three ways of calling the reports API. Used by finance_bot_mcp.py and bot_cli.py.
 
   service      the bot uses its own service account (one key that can see everything)
   passthrough  the bot forwards the user's own token unchanged
@@ -7,11 +7,12 @@
 import common as C
 
 MODES = ("service", "passthrough", "exchange")
-AGENT = "team-bot"
+AGENT = "finance-bot"
 
 
 class Bot:
     def __init__(self, mode: str, user: str):
+        mode, user = mode.strip().lower(), user.strip().lower()
         if mode not in MODES:
             raise SystemExit(f"mode must be one of {MODES}")
         self.mode, self.user = mode, user
@@ -33,7 +34,7 @@ class Bot:
             form.update(grant_type="urn:ietf:params:oauth:grant-type:token-exchange",
                         subject_token=self.user_token(),
                         subject_token_type="urn:ietf:params:oauth:token-type:access_token",
-                        audience="tickets-api", scope=scope)
+                        audience="reports-api", scope=scope)
         status, body = C.http("POST", f"{C.IDP_URL}/token", form=form)
         if status != 200:
             return None, f"IdP said {status}: {body}"
@@ -47,11 +48,11 @@ class Bot:
         status, data = C.http(method, f"{C.API_URL}{path}", token=tok, body=body)
         return status, data, note
 
-    def list_tickets(self):
-        return self.call("GET", "/tickets", "tickets:read")
+    def list_reports(self):
+        return self.call("GET", "/reports", "reports:read")
 
-    def read_ticket(self, ticket_id: str):
-        return self.call("GET", f"/tickets/{ticket_id}", "tickets:read")
+    def read_report(self, report_id: str):
+        return self.call("GET", f"/reports/{report_id}", "reports:read")
 
-    def add_comment(self, ticket_id: str, text: str):
-        return self.call("POST", f"/tickets/{ticket_id}/comments", "tickets:comment", body={"text": text})
+    def add_comment(self, report_id: str, text: str):
+        return self.call("POST", f"/reports/{report_id}/comments", "reports:comment", body={"text": text})

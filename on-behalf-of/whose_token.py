@@ -1,7 +1,7 @@
 """Whose token is this? Paste any JWT access token (from this lab, Keycloak, Okta, Entra, Auth0...).
 
   python whose_token.py <token>
-  python whose_token.py state/token-alice.jwt
+  python whose_token.py state/token-rohan.jwt
   pbpaste | python whose_token.py
 
 It reads the claims without checking the signature (it only explains; it never trusts) and tells you
@@ -23,9 +23,13 @@ def main():
     raw = sys.argv[1] if len(sys.argv) > 1 else sys.stdin.read()
     if Path(raw.strip()).is_file():
         raw = Path(raw.strip()).read_text()
+    elif raw.strip().endswith(".jwt") or "/" in raw.strip():
+        here = Path(raw.strip()).parent
+        saved = sorted(str(f) for f in here.glob("*.jwt")) if here.is_dir() else []
+        sys.exit(f"No such file: {raw.strip()}" + (f"\nSaved tokens: {', '.join(saved)}" if saved else ""))
     c = claims_of(raw)
     sub, act = c.get("sub", "?"), c.get("act")
-    client = c.get("azp") or c.get("client_id")
+    client = c.get("azp") or c.get("appid") or c.get("client_id") or c.get("cid")
     aud = c.get("aud")
     left = int(c.get("exp", 0) - time.time())
     scope = c.get("scope", c.get("scp", ""))
@@ -46,7 +50,12 @@ def main():
             a = a.get("act")
         print(f"DELEGATION: {' <- '.join(chain)} acting FOR {sub}.")
         print("  The API can tell the agent from the person, and can switch off the agent alone.")
-    elif str(sub).startswith(("agent:", "service-account")) or (client and client == sub):
+    elif (str(sub).startswith(("agent:", "service-account", "agt_")) or (client and client == sub)
+          or c.get("idtyp") == "app" or c.get("sub_profile") == "ai_agent"
+          or str(c.get("preferred_username", "")).startswith("service-account-")
+          or ("roles" in c and "scp" not in c and c.get("oid") == sub)):
+        # agent: / service-account: this lab and Keycloak; idtyp=app or roles without scp: Entra app-only;
+        # sub_profile=ai_agent / agt_: Auth0 agent as principal
         print(f"AGENT AS ITSELF: {sub}. Its own identity and its own permissions.")
         print("  Right for an agent that works for itself. Wrong for a bot that answers many people:")
         print("  it can read whatever this identity can read, whoever asked.")

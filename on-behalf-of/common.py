@@ -14,13 +14,13 @@ TOKEN_LIFETIME_S = int(os.environ.get("OBO_TOKEN_LIFETIME", "300"))
 
 # Who exists in the lab. Users and the agent each have their own entry.
 USERS = {
-    "alice": {"team": "eng", "scopes": ["tickets:read", "tickets:comment"]},
-    "bob":   {"team": "hr",  "scopes": ["tickets:read", "tickets:comment"]},
+    "rohan": {"team": "eng", "scopes": ["reports:read", "reports:comment"]},
+    "meera":   {"team": "finance",  "scopes": ["reports:read", "reports:comment"]},
 }
 AGENTS = {
     # The agent's own identity: its own secret, and the most it may ever do.
-    "team-bot": {"allowed_scopes": ["tickets:read"],
-                 "service_account_scopes": ["tickets:read", "tickets:read:all"]},
+    "finance-bot": {"allowed_scopes": ["reports:read"],
+                 "service_account_scopes": ["reports:read", "reports:read:all"]},
 }
 
 
